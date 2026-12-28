@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "name": "Gokul",
+  "timezone": "Asia/Kolkata",
+  "notificationsEnabled": true,
+  "sections": [
+    {
+      "id": "morning",
+      "label": "Morning",
+      "start": "08:00",
+      "remindAt": "10:15",
+      "description": "Wake at 8. Stretch, run, then freshen up. Study 8:45–10:15; the final 35 minutes stay open.",
+      "tasks": [
+        {
+          "id": "light-stretch",
+          "note": "An easy start to the morning.",
+          "title": "Light stretch",
+          "start": "08:00",
+          "minutes": 10,
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "morning-run",
+          "note": "20 minutes, then return and get ready for study.",
+          "title": "Morning run",
+          "start": "08:10",
+          "minutes": 20,
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "gen-ai",
+          "title": "Revise Java & Spring Boot",
+          "note": "Start going through the pdf, 5-10 questios, answer slowly take ur time, use the same word in questions",
+          "minutes": 25,
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "start": "08:45"
+        },
+        {
+          "id": "sql",
+          "title": "Revise SQL",
+          "note": "Solve one query. Explain why it works, start simple",
+          "minutes": 30,
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "start": "09:10"
+        }
+      ],
+      "openBlocks": [
+        {
+          "start": "09:40",
+          "minutes": 35,
+          "label": "Open study time — choose the topic later"
+        }
+      ]
+    },
+    {
+      "id": "afternoon",
+      "label": "Afternoon",
+      "start": "12:00",
+      "remindAt": "16:30",
+      "description": "Make room for a little deep work.",
+      "tasks": []
+    },
+    {
+      "id": "evening",
+      "label": "Evening",
+      "start": "17:45",
+      "remindAt": "19:20",
+      "description": "Workout time, 5:45–7:20 pm at the latest. Add your workout details whenever you are ready.",
+      "tasks": [
+        {
+          "id": "workout",
+          "note": "Reserved until 7:20 pm at the latest. Workout details to be added later.",
+          "title": "Workout",
+          "start": "17:45",
+          "minutes": 95,
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "label": "Night",
+      "start": "22:00",
+      "remindAt": "00:30",
+      "description": "Study 10 pm–12:30 am. Wind down afterward and sleep at 1 am.",
+      "tasks": [
+        {
+          "id": "agentic-ai",
+          "title": "Study RAG",
+          "note": "One DeepLearning.AI lesson or notebook.",
+          "minutes": 60,
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "url": "https://www.deeplearning.ai/",
+          "start": "22:00"
+        },
+        {
+          "id": "react",
+          "title": "Build with React",
+          "note": "Make one small component or improve yesterday’s.",
+          "minutes": 60,
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "start": "23:00"
+        },
+        {
+          "id": "rag",
+          "title": "Study system design",
+          "note": "Learn the pdf properly that u downloaded understand first topic",
+          "minutes": 30,
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "url": "https://www.deeplearning.ai/",
+          "start": "00:00"
+        }
+      ]
+    }
+  ],
+  "dayStartsAt": "08:00",
+  "sleepAt": "01:00"
+}

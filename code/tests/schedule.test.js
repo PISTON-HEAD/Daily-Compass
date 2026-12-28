@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import config from './fixtures/legacy-schedule.json' with { type:'json' };
+import {validateConfig,localClock,tasksForDate,dueReminders} from '../shared/schedule.js';
+const copy=()=>structuredClone(config);
+test('starter routine contains all six topics and validates',()=>{assert.equal(validateConfig(copy()).timezone,'Asia/Kolkata');assert.equal(config.sections.flatMap(s=>s.tasks).length,6);});
+test('IST rolls into the next day at 18:30 UTC',()=>{assert.deepEqual(localClock(new Date('2026-12-28T18:31:00Z'),'Asia/Kolkata'),{date:'2026-12-29',minute:1,weekday:2});});
+test('weekday task rotation uses calendar date',()=>{assert(tasksForDate(config,'2026-12-28').some(t=>t.id==='agentic-ai'));assert(!tasksForDate(config,'2026-12-28').some(t=>t.id==='rag'));assert(tasksForDate(config,'2026-12-29').some(t=>t.id==='rag'));});
+test('reminders wait until the section deadline and skip completed tasks',()=>{assert.equal(dueReminders(config,new Date('2026-12-28T05:59Z'),new Set()).length,0);const due=dueReminders(config,new Date('2026-12-28T06:00Z'),new Set(['sql']));assert.equal(due[0].remaining.length,1);assert.equal(due[0].remaining[0].id,'gen-ai');assert.equal(dueReminders(config,new Date('2026-12-28T06:00Z'),new Set(['sql','gen-ai'])).length,0);});
+test('late reminders expire after 90 minutes and pause is respected',()=>{assert.equal(dueReminders(config,new Date('2026-12-28T07:30Z'),new Set()).length,0);const c=copy();c.notificationsEnabled=false;assert.equal(dueReminders(c,new Date('2026-12-28T06:00Z'),new Set()).length,0);});
+test('DST does not change the configured wall-clock deadline',()=>{const c=copy();c.timezone='America/New_York';assert.equal(dueReminders(c,new Date('2026-03-08T15:30Z'),new Set())[0].section.id,'morning');assert.equal(dueReminders(c,new Date('2026-11-01T16:30Z'),new Set())[0].section.id,'morning');});
+test('validation rejects duplicate IDs, bad times, unsafe links, and missing days',()=>{for(const change of [c=>c.sections[1].tasks[0].id='sql',c=>c.sections[0].remindAt='25:00',c=>c.timezone='Not/AZone',c=>c.sections[0].tasks[0].url='javascript:alert(1)',c=>c.sections[0].tasks[0].days=[],c=>c.sections[1].start='10:00']){const c=copy();change(c);assert.throws(()=>validateConfig(c));}});

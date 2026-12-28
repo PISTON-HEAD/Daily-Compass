@@ -1,0 +1,4 @@
+ALTER TABLE completions ADD COLUMN skipped INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE days_off (date TEXT PRIMARY KEY, skipped INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL);
+CREATE TABLE quick_tasks (id TEXT PRIMARY KEY, date TEXT NOT NULL, section_id TEXT NOT NULL, title TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX quick_tasks_date ON quick_tasks(date);

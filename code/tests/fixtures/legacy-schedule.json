@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Gokul",
+  "timezone": "Asia/Kolkata",
+  "notificationsEnabled": true,
+  "sections": [
+    { "id": "morning", "label": "Morning", "start": "06:00", "remindAt": "11:30", "description": "A fresh mind. One small win.", "tasks": [
+      { "id": "sql", "title": "Practice SQL", "note": "Solve one query. Explain why it works.", "minutes": 25, "days": [1,2,3,4,5,6,7] },
+      { "id": "gen-ai", "title": "Revise Gen AI", "note": "Recall one concept before checking your notes.", "minutes": 20, "days": [1,2,3,4,5,6,7] }
+    ] },
+    { "id": "afternoon", "label": "Afternoon", "start": "12:00", "remindAt": "16:30", "description": "Make room for a little deep work.", "tasks": [
+      { "id": "spring-boot", "title": "Revisit Java & Spring Boot", "note": "Review a concept, then try a tiny example.", "minutes": 25, "days": [1,2,3,4,5,6,7] }
+    ] },
+    { "id": "evening", "label": "Evening", "start": "17:00", "remindAt": "19:30", "description": "Turn curiosity into something practical.", "tasks": [
+      { "id": "agentic-ai", "title": "Explore Agentic AI", "note": "One DeepLearning.AI lesson or notebook.", "minutes": 25, "days": [1,3,5,7], "url": "https://www.deeplearning.ai/" },
+      { "id": "rag", "title": "Learn RAG", "note": "One DeepLearning.AI lesson. Write down one takeaway.", "minutes": 25, "days": [2,4,6], "url": "https://www.deeplearning.ai/" }
+    ] },
+    { "id": "night", "label": "Night", "start": "20:00", "remindAt": "22:00", "description": "Build a little. Finish with a clear head.", "tasks": [
+      { "id": "react", "title": "Build with React", "note": "Make one small component or improve yesterday’s.", "minutes": 25, "days": [1,2,3,4,5,6,7] }
+    ] }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "daily-compass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "server": "wrangler dev --ip 127.0.0.1 --port 8787 --test-scheduled",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "node --test tests/*.test.js",
+    "setup:local": "node scripts/local-setup.mjs",
+    "setup:cloud": "node scripts/cloud-setup.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "web-push": "4.0.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "wrangler": "4.177.0"
+  }
+}
