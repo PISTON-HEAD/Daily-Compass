@@ -1,1 +1,243 @@
-{"name":"Daily Compass","notes":"Edit this file to change the recurring routine. Use config/overrides/YYYY-MM-DD.json for one-day changes.","sections":[{"check_in_time":"11:30","id":"morning","start_time":"08:00","tasks":[{"days":["mon","tue","wed","thu","fri","sat","sun"],"duration_minutes":5,"enabled":true,"id":"plan-top-three","title":"Plan today's top 3"},{"days":["mon","tue","wed","thu","fri","sat","sun"],"duration_minutes":30,"enabled":true,"id":"sql-practice","title":"SQL practice"},{"days":["mon","tue","wed","thu","fri","sat","sun"],"duration_minutes":20,"enabled":true,"id":"gen-ai-revision","title":"Gen AI revision"}],"title":"Morning"},{"check_in_time":"16:30","id":"afternoon","start_time":"13:00","tasks":[{"days":["mon","tue","wed","thu","fri","sat","sun"],"duration_minutes":45,"enabled":true,"id":"java-spring-boot-revision","title":"Java Spring Boot revision"}],"title":"Afternoon"},{"check_in_time":"20:30","id":"evening","start_time":"18:00","tasks":[{"days":["mon","tue","wed","thu","fri","sat","sun"],"duration_minutes":45,"enabled":true,"id":"agentic-ai-rag","title":"Agentic AI and RAG — DeepLearning.AI"}],"title":"Evening"},{"check_in_time":"22:30","id":"night","start_time":"21:00","tasks":[{"days":["mon","tue","wed","thu","fri","sat","sun"],"duration_minutes":30,"enabled":true,"id":"react-learning","title":"React learning"},{"days":["mon","tue","wed","thu","fri","sat","sun"],"duration_minutes":5,"enabled":true,"id":"daily-review","title":"Review today and note tomorrow's first step"}],"title":"Night"}],"timezone":"Asia/Kolkata","version":1}
+{
+  "day": {
+    "notes": "After-midnight study stays with the previous evening until wake-up. Reminders pause between sleep and wake-up.",
+    "sleep_time": "01:00",
+    "starts_at": "08:00",
+    "wake_time": "08:00"
+  },
+  "name": "Daily Compass",
+  "owner_name": "Gokul",
+  "reminders": {
+    "check_ins": [
+      {
+        "section": "morning",
+        "time": "10:15"
+      },
+      {
+        "section": "afternoon",
+        "time": "16:30"
+      },
+      {
+        "section": "evening",
+        "time": "19:20"
+      },
+      {
+        "next_calendar_day": true,
+        "section": "night",
+        "time": "00:30"
+      }
+    ],
+    "enabled": true,
+    "quiet_hours": {
+      "end": "08:00",
+      "start": "01:00"
+    }
+  },
+  "sections": [
+    {
+      "check_in_time": "10:15",
+      "id": "morning",
+      "note": "Wake at 8. Stretch, run, then freshen up. Study 8:45–10:15; the final 35 minutes stay open.",
+      "reserved_blocks": [
+        {
+          "counts_toward_progress": false,
+          "creates_missed_task_reminder": false,
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "duration_minutes": 35,
+          "id": "open-study-time",
+          "note": "Open blocks hold space without creating a task or a missed-task reminder.",
+          "start_time": "09:40",
+          "title": "Open study time — choose the topic later"
+        }
+      ],
+      "start_time": "08:00",
+      "tasks": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "duration_minutes": 10,
+          "enabled": true,
+          "id": "light-stretch",
+          "note": "An easy start to the morning.",
+          "start_time": "08:00",
+          "title": "Light stretch"
+        },
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "duration_minutes": 20,
+          "enabled": true,
+          "id": "morning-run",
+          "note": "20 minutes, then return and get ready for study.",
+          "start_time": "08:10",
+          "title": "Morning run"
+        },
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "duration_minutes": 25,
+          "enabled": true,
+          "id": "revise-java-spring-boot",
+          "note": "Start going through the pdf, 5-10 questios, answer slowly take ur time, use the same word in questions",
+          "start_time": "08:45",
+          "title": "Revise Java & Spring Boot"
+        },
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "duration_minutes": 30,
+          "enabled": true,
+          "id": "revise-sql",
+          "note": "Solve one query. Explain why it works, start simple",
+          "start_time": "09:10",
+          "title": "Revise SQL"
+        }
+      ],
+      "title": "Morning"
+    },
+    {
+      "check_in_time": "16:30",
+      "id": "afternoon",
+      "note": "Make room for a little deep work.",
+      "reserved_blocks": [],
+      "start_time": "12:00",
+      "tasks": [],
+      "title": "Afternoon"
+    },
+    {
+      "check_in_time": "19:20",
+      "id": "evening",
+      "note": "Workout time, 5:45–7:20 pm at the latest. Add your workout details whenever you are ready.",
+      "reserved_blocks": [],
+      "start_time": "17:45",
+      "tasks": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "duration_minutes": 95,
+          "enabled": true,
+          "id": "workout",
+          "note": "Reserved until 7:20 pm at the latest. Workout details to be added later.",
+          "start_time": "17:45",
+          "title": "Workout"
+        }
+      ],
+      "title": "Evening"
+    },
+    {
+      "check_in_next_calendar_day": true,
+      "check_in_time": "00:30",
+      "id": "night",
+      "note": "Study 10 pm–12:30 am. Wind down afterward and sleep at 1 am.",
+      "reserved_blocks": [],
+      "start_time": "22:00",
+      "tasks": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "duration_minutes": 60,
+          "enabled": true,
+          "id": "study-rag",
+          "lesson_url": "https://www.deeplearning.ai/",
+          "note": "One DeepLearning.AI lesson or notebook.",
+          "start_time": "22:00",
+          "title": "Study RAG"
+        },
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "duration_minutes": 60,
+          "enabled": true,
+          "id": "build-with-react",
+          "note": "Make one small component or improve yesterday’s.",
+          "start_time": "23:00",
+          "title": "Build with React"
+        },
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "duration_minutes": 30,
+          "enabled": true,
+          "id": "study-system-design",
+          "lesson_url": "https://www.deeplearning.ai/",
+          "note": "Learn the pdf properly that u downloaded understand first topic",
+          "start_next_calendar_day": true,
+          "start_time": "00:00",
+          "title": "Study system design"
+        }
+      ],
+      "title": "Night"
+    }
+  ],
+  "source": {
+    "deployed_planner": "https://daily-compass.daily-compass.workers.dev/",
+    "notes": "This file mirrors the deployed Daily Compass routine. The planner's saved edits take priority over GitHub until 'Use deployed file' is chosen in the planner.",
+    "synced_from_site_on": "2026-12-29"
+  },
+  "timezone": "Asia/Kolkata",
+  "version": 2
+}
